@@ -1,6 +1,6 @@
 # proxy-rules
 
-多上游域名规则统一去重，生成 sing-box SRS 和 Mihomo domain MRS。只维护定义和构建工具，不提交生成物、订阅或节点配置。
+多上游域名规则统一去重，生成 sing-box SRS 和 Mihomo domain MRS。验证后的产物由 Actions 发布到 `main`；不要提交订阅和节点配置。
 
 ## 规则与来源
 
@@ -9,7 +9,7 @@
 - `rules/<name>.json`：复制现有定义来新增规则，文件名与 `name` 一致。公共 GitHub Contents API 文件不超过 1 MiB；格式为 `srs` 或 sing-box `source`，仅支持简单 ASCII 域名与后缀，不支持逻辑组合、正则或前导点。
 - 先取所有来源与 `include` 的并集，再按类型扣除 `exclude` 中相同的条目，最后去重并移除被父后缀覆盖的项。排除精确项不会在父后缀中挖洞。后缀包含根域与子域，Mihomo 写作 `+.example.org`。
 - `scripts/sync.py` 下载并比较 SHA-256；`scripts/build.py` 合并、编译、反解比对两个二进制，并检查 `tests.match` / `tests.reject`。失败时不更新成功基线。`.work/` 只放临时材料，`.cache/` 不入库。
-- `sing-box/<name>.srs`、`mihomo/<name>.mrs` 是本地产物路径，不是 GitHub Raw 地址。
+- `sing-box/<name>.srs`、`mihomo/<name>.mrs` 是发布目录。Muse AI 订阅：[sing-box SRS](https://raw.githubusercontent.com/Mingyu2333/proxy-rules/main/sing-box/muse-ai.srs) · [Mihomo MRS](https://raw.githubusercontent.com/Mingyu2333/proxy-rules/main/mihomo/muse-ai.mrs)。
 
 ## 本地使用
 
@@ -29,14 +29,6 @@ python3 -B scripts/sync.py
 
 ## GitHub Actions
 
-首次在 Actions → Build proxy rules → Run workflow 选择 `main`，勾选 `force`。此后每天 UTC 20:17（北京时间次日 04:17）检查上游，不监听 push。仅重编上游文件内容变化的规则，每套规则同时输出两种格式。手动改定义或工具后用 `force`，否则不会因为改文档或练习提交而重编。
+每天 UTC 20:17（北京时间次日 04:17）和 `main` 的工作流文件变动时检查上游。普通代码、文档和规则产物提交不触发。新规则、上游文件内容变化、产物缺失或缓存丢失时自动构建；手动修改规则定义或编译器后，在 Actions → Build proxy rules → Run workflow 选择 `main`，勾选 `force`。
 
-工作流只读仓库，验证完将本次构建的两类文件按目录上传为 `proxy-rules` Artifact，保留 30 天；成功上传后才保存哈希缓存。没有变化不上传。缓存被清除后需手动 `force` 恢复基线；归档过期也可手动重建。没有 Release、自动提交或推送。Actions 运行和存储受账户配额限制。
-
-在对应构建页面下载 Artifact，解压到仓库根目录。也可在已登录的 GitHub CLI 中执行以下命令，将 `RUN_ID` 换成有产物的成功运行编号（非跳过的检查）：
-
-```bash
-gh run download RUN_ID -n proxy-rules -D .
-```
-
-只包含本次变化的规则，完整快照请用 `force`。本地直接构建无需 GitHub CLI。
+验证通过后保留 30 天的完整二进制 Artifact，比较 Git 暂存区与当前提交。只提交内容变化的 `sing-box/*.srs` 和 `mihomo/*.mrs`，即使强制编译也不产生空提交。无 Release，不强推；远端有并发提交时推送可能被拒绝，请在最新 `main` 重新运行。成功后才保存上游哈希缓存。

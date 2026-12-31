@@ -34,8 +34,6 @@ def main():
     args = parser.parse_args()
     os.chdir(Path(__file__).resolve().parents[1])
     state = Path('.cache/state.json')
-    if args.ci and not state.exists() and not args.force:
-        raise SystemExit('No baseline: run workflow manually with force=true')
     old = json.loads(state.read_text()) if state.exists() else {}
     updated, pending = {}, []
     Path('.work').mkdir(exist_ok=True)
@@ -61,7 +59,7 @@ def main():
             updated[name] = hashes
             present = all((Path(folder) / (name + ext)).is_file() for folder, ext in
                           [('sing-box', '.srs'), ('mihomo', '.mrs')])
-            if not args.force and hashes == old.get(name) and (args.ci or present):
+            if not args.force and hashes == old.get(name) and present:
                 print(name, 'unchanged; skipped')
                 continue
             pending.append((cfg, inputs, work))

@@ -1,3 +1,13 @@
 # sing-box
 
-构建输出：`<name>.srs`。使用 `type: local`、`format: binary`，路径指向下载或构建后的文件。产物不提交到 Git。
+`main` 下的 `<name>.srs` 可直接订阅。
+
+```json
+{
+  "tag": "muse_meta_ai",
+  "type": "remote",
+  "format": "binary",
+  "url": "https://raw.githubusercontent.com/Mingyu2333/proxy-rules/main/sing-box/muse-ai.srs",
+  "update_interval": "24h"
+}
+```

@@ -1,3 +1,14 @@
 # Mihomo
 
-构建输出：`<name>.mrs`。在 `rule-providers` 里使用 `type: file`、`behavior: domain`、`format: mrs`。产物不提交到 Git。
+`main` 下的 `<name>.mrs` 为 domain 规则集。
+
+```yaml
+rule-providers:
+  muse-ai:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/Mingyu2333/proxy-rules/main/mihomo/muse-ai.mrs
+    path: ./ruleset/muse-ai.mrs
+    interval: 86400
+```

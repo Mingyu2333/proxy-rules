@@ -1,7 +1,5 @@
 .work/
 .cache/
-/sing-box/*.srs
-/mihomo/*.mrs
 __pycache__/
 *.py[cod]
 .venv/
