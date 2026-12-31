@@ -1,0 +1,44 @@
+{
+  "name": "muse-ai",
+  "type": "domain",
+  "enabled": true,
+  "sources": [
+    {
+      "name": "metacubex",
+      "format": "srs",
+      "url": "https://api.github.com/repos/MetaCubeX/meta-rules-dat/contents/geo/geosite/meta-ai.srs?ref=sing"
+    },
+    {
+      "name": "vpsdance",
+      "format": "source",
+      "url": "https://api.github.com/repos/VPSDance/ai-proxy-rules/contents/rules/sing-box/meta-ai.json?ref=main"
+    }
+  ],
+  "include": {
+    "domain": [
+      "auth.meta.com",
+      "meta.graph.meta.com"
+    ],
+    "domain_suffix": []
+  },
+  "exclude": {
+    "domain": [],
+    "domain_suffix": []
+  },
+  "tests": {
+    "match": [
+      "muse.ai",
+      "hatch-api.meta.ai",
+      "auth.meta.com",
+      "llama.developer.meta.com",
+      "meta.graph.meta.com",
+      "atmeta.com"
+    ],
+    "reject": [
+      "example.org",
+      "x.auth.meta.com",
+      "notmeta.ai",
+      "facebook.com"
+    ]
+  }
+}
